@@ -1,0 +1,15 @@
+# Data & outputs
+outputs/
+data/
+
+# OS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# IDE
+.vscode/
+.idea/

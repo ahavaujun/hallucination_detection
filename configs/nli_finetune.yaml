@@ -1,0 +1,38 @@
+# NLI Fine-tuning Configuration
+experiment:
+  name: "nli_halubench_ragtruth"
+  seed: 42
+
+model:
+  name: "microsoft/deberta-v3-large"
+  num_labels: 3          # 3 for entailment/contradiction/neutral, 2 for binary
+  max_seq_length: 512
+  gradient_checkpointing: true
+
+data:
+  halubench_name: "PatronusAI/HaluBench"
+  ragtruth_dir: "data/ragtruth/RAGTruth"
+  train_ratio: 0.85
+  val_ratio: 0.10
+  test_ratio: 0.05
+
+training:
+  epochs: 5
+  batch_size: 8
+  gradient_accumulation_steps: 4
+  learning_rate: 1.5e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.06
+  max_grad_norm: 1.0
+  fp16: true
+  dataloader_num_workers: 4
+
+early_stopping:
+  enabled: true
+  patience: 3
+  metric: "val_loss"
+  mode: "min"
+
+output:
+  checkpoint_dir: "outputs/checkpoints"
+  log_every_n_steps: 50

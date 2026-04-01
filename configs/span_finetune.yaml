@@ -1,0 +1,41 @@
+# Span-level BIO Tagging Fine-tuning Configuration
+experiment:
+  name: "span_ragtruth"
+  seed: 42
+
+model:
+  name: "microsoft/deberta-v3-large"
+  num_labels: 3          # O, B-HALLUC, I-HALLUC
+  max_seq_length: 1024
+  gradient_checkpointing: true
+  dropout: 0.1
+  use_crf: true
+
+data:
+  ragtruth_dir: "data/ragtruth/RAGTruth"
+  processed_path: "data/ragtruth/processed_span_data.json"
+  train_ratio: 0.85
+  val_ratio: 0.10
+  test_ratio: 0.05
+
+training:
+  epochs: 10
+  batch_size: 4
+  gradient_accumulation_steps: 8
+  backbone_lr: 2.0e-5
+  crf_lr: 1.0e-3
+  weight_decay: 0.01
+  warmup_ratio: 0.06
+  max_grad_norm: 1.0
+  fp16: true
+  dataloader_num_workers: 4
+
+early_stopping:
+  enabled: true
+  patience: 5
+  metric: "val_span_f1"
+  mode: "max"
+
+output:
+  checkpoint_dir: "outputs/checkpoints"
+  log_every_n_steps: 20

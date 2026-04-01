@@ -1,0 +1,14 @@
+torch>=2.0
+transformers>=4.36
+datasets
+sentencepiece
+protobuf
+peft
+xgboost
+spacy
+sentence-transformers
+seqeval
+pytorch-crf
+scikit-learn
+pyyaml
+tqdm

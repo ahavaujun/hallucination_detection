@@ -1,0 +1,45 @@
+# Span-level BIO Tagging V2 — 과적합 개선 실험
+# 변경점: CRF 제거, dropout 증가, weight decay 증가, LR 감소, class weight 적용
+experiment:
+  name: "span_ragtruth_v2"
+  seed: 42
+
+model:
+  name: "microsoft/deberta-v3-large"
+  num_labels: 3          # O, B-HALLUC, I-HALLUC
+  max_seq_length: 1024
+  gradient_checkpointing: true
+  dropout: 0.3
+  use_crf: false         # v1에서 CRF 제거
+
+data:
+  ragtruth_dir: "data/ragtruth/RAGTruth"
+  processed_path: "data/ragtruth/processed_span_data.json"
+  train_ratio: 0.85
+  val_ratio: 0.10
+  test_ratio: 0.05
+
+training:
+  epochs: 10
+  batch_size: 4
+  gradient_accumulation_steps: 8
+  backbone_lr: 1.0e-5    # v1: 2e-5 → 절반으로
+  head_lr: 5.0e-4        # classifier head LR
+  weight_decay: 0.05     # v1: 0.01 → 5배
+  warmup_ratio: 0.10     # v1: 0.06 → 워밍업 늘림
+  max_grad_norm: 1.0
+  fp16: true
+  dataloader_num_workers: 4
+  # 클래스 불균형 보정: O 토큰이 압도적 다수이므로 B/I에 높은 가중치
+  class_weights: [0.1, 5.0, 5.0]  # [O, B-HALLUC, I-HALLUC]
+  label_smoothing: 0.1
+
+early_stopping:
+  enabled: true
+  patience: 3            # v1: 5 → 더 빨리 끊기
+  metric: "val_span_f1"
+  mode: "max"
+
+output:
+  checkpoint_dir: "outputs/checkpoints"
+  log_every_n_steps: 20

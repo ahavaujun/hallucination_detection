@@ -1,6 +1,8 @@
 # Data & outputs
 outputs/
 data/
+minsu/
+configs/
 
 # OS
 .DS_Store

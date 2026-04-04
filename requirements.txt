@@ -1,14 +1,29 @@
-torch>=2.0
-transformers>=4.36
-datasets
+# Core (버전 고정 - RunPod CUDA 12.4 호환)
+torch==2.6.0
+transformers==4.48.0
+accelerate==1.2.0
+peft==0.14.0
+datasets==3.2.0
+
+# Tokenizer
 sentencepiece
 protobuf
-peft
-xgboost
+
+# NLP
 spacy
 sentence-transformers
 seqeval
 pytorch-crf
+
+# Tabular
+xgboost
+tabpfn
+
+# Utils
 scikit-learn
 pyyaml
 tqdm
+rouge-score
+
+# 주의: torchvision, torchaudio 설치 금지 (torch 2.6과 충돌)
+# RunPod에서 사전설치된 경우: pip uninstall torchvision torchaudio -y
